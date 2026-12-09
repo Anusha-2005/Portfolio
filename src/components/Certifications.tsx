@@ -13,6 +13,7 @@ const certificates: Certificate[] = [
   {
     title: "Data Analyst in Power BI",
     issuer: "DataCamp",
+    link: "https://drive.google.com/file/d/1gmebsech9g2WRKQORrQoqBdluTUKU12g/view?usp=sharing",
   },
   {
     title: "Microsoft Azure Fundamentals (AZ-900)",
