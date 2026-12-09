@@ -15,11 +15,11 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow">
+      <main id="main" className="flex-grow">
         <Hero />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <Experience />
         <Certifications />
         <Achievements />
