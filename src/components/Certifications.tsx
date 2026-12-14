@@ -48,16 +48,35 @@ const certificates: Certificate[] = [
 ];
 
 export default function Certifications() {
-  return <section id="certifications" className="section shell"><h2>Certifications</h2><div className="credential-grid">
-    {certificates.map(cert => {
-      const label = <div><small>{cert.issuer}</small><strong>{cert.title}</strong></div>;
-      return cert.link ? (
-        <a className="credential" key={cert.title} href={cert.link} target="_blank" rel="noopener noreferrer">
-          {label}<span aria-hidden="true">↗</span>
-        </a>
-      ) : (
-        <div className="credential" key={cert.title}>{label}</div>
-      );
-    })}
-  </div></section>;
+  return (
+    <section id="certifications" className="section shell" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading">Certifications</h2>
+      <ul className="mt-8 divide-y divide-border border-y border-border">
+        {certificates.map(cert => {
+          const entry = (
+            <span className="grid items-baseline gap-1 sm:grid-cols-[minmax(8rem,0.32fr)_minmax(0,1fr)] sm:gap-8">
+              <span className="text-sm text-secondary">{cert.issuer}</span>
+              <span className="font-serif text-xl leading-snug sm:text-2xl">{cert.title}</span>
+            </span>
+          );
+          return (
+            <li key={cert.title}>
+              {cert.link ? (
+                <a
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-5 text-foreground hover:bg-card focus-visible:bg-card"
+                >
+                  {entry}<span aria-hidden="true" className="text-lg text-accent">↗</span>
+                </a>
+              ) : (
+                <div className="py-5">{entry}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 }

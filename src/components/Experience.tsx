@@ -42,12 +42,35 @@ const experiences: TimelineItem[] = [
 ];
 
 export default function Experience() {
-  return <section id="experience" className="section shell split-heading"><h2>Experience</h2><div>
-    {experiences.map(exp => <article key={exp.company} className="record">
-      <small>{exp.duration}</small><h3>{exp.role}</h3><p><strong>{exp.company}</strong></p>
-      <ul>{exp.description.map(line => <li key={line}>{line}</li>)}</ul>
-      <ul className="tags">{exp.skillsLearned.map(skill => <li key={skill}>{skill}</li>)}</ul>
-      {exp.certificateLink && <a href={exp.certificateLink} target="_blank" rel="noopener noreferrer">Internship certificate ↗</a>}
-    </article>)}
-  </div></section>;
+  return (
+    <section id="experience" className="section shell" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <div className="mt-8 divide-y divide-border border-y border-border">
+        {experiences.map(exp => (
+          <article key={exp.company} className="grid items-baseline gap-3 py-8 sm:grid-cols-[minmax(8rem,0.32fr)_minmax(0,1fr)] sm:gap-8 lg:py-10">
+            <p className="text-sm font-medium tabular-nums text-[var(--accent-text)]">{exp.duration}</p>
+            <div className="max-w-prose">
+              <h3 className="text-2xl leading-tight text-foreground lg:text-3xl">{exp.role}</h3>
+              <p className="mt-2 font-medium">{exp.company}</p>
+              <ul className="mt-5 list-disc space-y-2 pl-5 leading-7 marker:text-accent">
+                {exp.description.map(line => <li key={line}>{line}</li>)}
+              </ul>
+              <p className="mt-4 text-sm leading-relaxed text-secondary">{exp.skillsLearned.join(" · ")}</p>
+              {exp.certificateLink && (
+                <a
+                  href={exp.certificateLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Internship certificate for ${exp.role}`}
+                  className="mt-4 inline-block py-1 text-sm font-medium underline decoration-accent underline-offset-4"
+                >
+                  Internship certificate <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
