@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import AnimatedMain from "@/components/AnimatedMain";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -15,7 +16,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main id="main" className="flex-grow">
+      <AnimatedMain>
         <Hero />
         <Projects />
         <About />
@@ -26,7 +27,7 @@ export default function Home() {
         <Leadership />
         <Resume />
         <Contact />
-      </main>
+      </AnimatedMain>
       <Footer />
     </div>
   );

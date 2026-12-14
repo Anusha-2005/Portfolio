@@ -21,11 +21,12 @@ export default function Navbar() {
   }}>
     <div className="shell nav-row">
       <a href="#home" className="brand" onClick={() => setOpen(false)}><span className="monogram">pa</span> Palaparthi Anusha</a>
+      <button ref={toggle} className="menu-button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="section-links" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
       <nav id="section-links" aria-label="Sections" className={open ? "section-links expanded" : "section-links"}>
         {links.map(label => <a key={label} href={"#" + label.toLowerCase()} aria-current={active === label.toLowerCase() ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
       <a href="#contact" className="contact-link" onClick={() => setOpen(false)}>Contact <ArrowUpRight size={15}/></a>
-      <button ref={toggle} className="menu-button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="section-links" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     </div>
+    <span className="reading-progress" aria-hidden="true" />
   </header>;
 }
